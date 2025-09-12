@@ -13,11 +13,11 @@ app.use(express.json());
 connectDB();
 
 // Serve uploaded files
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static('uploads'));
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/items', require('./routes/items'));
+app.use('/api/items', require('./routes/upload'));
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
