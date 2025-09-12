@@ -6,7 +6,13 @@ const path = require('path');
 
 dotenv.config();
 const app = express();
-app.use(cors());
+
+// Configure CORS to allow requests from your React Native app
+app.use(cors({
+  origin: ['http://localhost:8081', 'exp://192.168.1.100:8081'], // Add your Expo dev server URL
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Connect DB
@@ -17,7 +23,12 @@ app.use('/uploads', express.static('uploads'));
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/items', require('./routes/upload'));
+app.use('/api/items', require('./routes/items')); // Make sure this points to items.js, not upload.js
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const PORT = process.env.PORT || 5050;
+const HOST = process.env.HOST || '0.0.0.0'; // Listen on all network interfaces
+
+app.listen(PORT, HOST, () => {
+  console.log(`Server running on http://${HOST}:${PORT}`);
+  console.log(`Local: http://localhost:${PORT}`);
+});
