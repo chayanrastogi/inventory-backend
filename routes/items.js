@@ -4,6 +4,11 @@ const auth = require('../middlewares/auth');
 const itemController = require('../controllers/itemController');
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
+const uploadsDir = path.join(__dirname, '..', 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
 
 // multer setup
 const storage = multer.diskStorage({
