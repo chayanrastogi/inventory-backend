@@ -23,11 +23,11 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // CRUD
-router.post('/', auth, itemController.createItem);
+router.post('/', auth, upload.single('image'), itemController.createItem);
 router.get('/', auth, itemController.getItems); // supports ?search=&category=&page=&limit=
 router.get('/categories', auth, itemController.getCategories); // distinct categories
 router.get('/:id', auth, itemController.getItemById);
-router.put('/:id', auth, itemController.updateItem);
+router.put('/:id', auth, upload.single('image'), itemController.updateItem);
 router.delete('/:id', auth, itemController.deleteItem);
 
 // upload image
